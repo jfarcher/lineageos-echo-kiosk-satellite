@@ -2,7 +2,7 @@
 
 All notable changes to the Echo Show 5 (2nd gen) (`cronos`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md) and [Echo Show 8 (1st gen)](CHANGELOG-crown.md) have their own.
 
-## Unreleased
+## 2026.11.8 - 2026-11-29
 
 ### Added
 - **Wi-Fi setup on the screen.** With no Wi-Fi network saved, Android's Wi-Fi picker opens a few seconds after boot, so the Show can join Wi-Fi without adb. Once it connects, the Show goes to the home screen and Kiosk Satellite installs as before. The picker opens again after two minutes if it is closed without connecting. A Show with a saved network, including one joined with `echo_service wifi connect`, never sees it.
