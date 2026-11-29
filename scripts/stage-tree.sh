@@ -30,7 +30,8 @@ PATCH_SETS=("$TREE/patches" "$REPO_ROOT/patches/common" "$REPO_ROOT/patches/$DEV
 copy_dir() {
   local src="$1" dst="$2"
   mkdir -p "$dst"
-  rsync -a --delete --exclude .git "$src/" "$dst/"
+  # proprietary/ holds blobs a script extracts into the tree, not ours to delete.
+  rsync -a --delete --exclude .git --exclude /proprietary/ "$src/" "$dst/"
 }
 
 # Every *.patch of the given sets, in the order they apply.
@@ -141,6 +142,12 @@ fi
 # Blobs a device takes from its own stock firmware instead of amazon-oss.
 if [[ -x "$REPO_ROOT/scripts/extract-$DEVICE-blobs.sh" ]]; then
   LINEAGE_TREE="$TREE" "$REPO_ROOT/scripts/extract-$DEVICE-blobs.sh"
+fi
+# sources/vendor/amazon/rook is staged for every device, and soong reads every
+# Android.bp in the tree, so another device's build fails when the Spot's
+# blobs are missing.
+if [[ "$DEVICE" != rook && -d "$TREE/vendor/amazon/rook" ]]; then
+  LINEAGE_TREE="$TREE" "$REPO_ROOT/scripts/extract-rook-blobs.sh"
 fi
 
 echo "Staged the Kiosk Satellite Edition layer and patches for $DEVICE."
