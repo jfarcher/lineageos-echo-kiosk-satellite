@@ -326,6 +326,9 @@ esac
   fail "ro.product.device is not $DEVICE"
 [[ "$(prop "$RELEASE_PROP_NAME")" == "$RELEASE" ]] ||
   fail "$RELEASE_PROP_NAME is '$(prop "$RELEASE_PROP_NAME")', CHANGELOG-$DEVICE.md says $RELEASE"
+# Settings > About shows it as the build number (patches/common/build/make).
+[[ "$(prop ro.build.display.id)" == "Kiosk Satellite Edition $RELEASE" ]] ||
+  fail "ro.build.display.id is '$(prop ro.build.display.id)', not 'Kiosk Satellite Edition $RELEASE'"
 unzip -p "$OTA" "$RELEASE_PROP_FILE" 2>/dev/null | grep -qx "$RELEASE_PROP_NAME=$RELEASE" ||
   fail "the OTA zip's release.prop does not say $RELEASE_PROP_NAME=$RELEASE"
 unzip -p "$OTA" "$RELEASE_PROP_FILE" 2>/dev/null | grep -qx "ro.product.device=$DEVICE" ||

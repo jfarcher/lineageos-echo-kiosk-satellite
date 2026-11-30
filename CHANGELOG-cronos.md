@@ -2,6 +2,14 @@
 
 All notable changes to the Echo Show 5 (2nd gen) (`cronos`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md) and [Echo Show 8 (1st gen)](CHANGELOG-crown.md) have their own.
 
+## 2026.11.9 - 2026-11-30
+
+### Changed
+- **Settings shows the release as the build number**, such as Kiosk Satellite Edition 2026.11.9, instead of Android's whole build description with `userdebug` and `test-keys` in it.
+
+### Fixed
+- **The nightly storage trim runs once a night** ([#69](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/69)). Since the trim was turned on, it ran every 10 seconds from 3 AM to 4 AM, about 360 times a night. After a trim, Android schedules the next one 10 seconds later during that hour and counts on the device no longer being idle to end the loop. The image had removed that condition so the trim could run at all. Android now schedules the next trim for 3 AM the following day. The repeated trims freed nothing and wrote nothing, so they did no harm to the storage. From upstream.
+
 ## 2026.11.8 - 2026-11-29
 
 ### Added

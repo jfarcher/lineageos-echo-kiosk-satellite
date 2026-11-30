@@ -29,6 +29,7 @@ Add a missing remote with `git remote add <name> https://github.com/<repository>
 - **Update URL.** `RELEASES` in `common/echo-service/src/me/jxl/echo/service/SystemUpdate.java` points at `jfarcher`. Upstream's has `jxlarrea`. A merge must keep `jfarcher`, or the Shows and the Spot built here look for updates in upstream's releases. The Echo Dots' `common/dot/biscuit-service/.../SystemUpdate.java` still points at `jxlarrea`: the fork does not build the Dots.
 - **Public keys.** `common/ota/release-key.pem` and `common/dot/ota/release-key.pem` are this fork's public key, fingerprint `3919fb2e4466389d`. Upstream's are jxlarrea's. Keep ours. Check a key with `openssl pkey -pubin -in <file> -outform DER | shasum -a 256 | cut -c1-16`.
 - **Wi-Fi setup on the screen.** `common/echo-service/src/me/jxl/echo/service/WifiSetup.java` is the fork's own, started by one line in `EchoService.java`'s `BootReceiver`, for every Show. Keep that line when a merge touches `BootReceiver`.
+- **The build number.** `patches/common/build/make/0100-*.patch` and `KIOSK_SATELLITE_DISPLAY_ID` in `scripts/build.sh` are the fork's own: Settings shows Kiosk Satellite Edition <release>. `check-image.sh` checks it.
 - **No private keys in the repository.** The signing key lives at `~/.config/biscuit-ota/release-key.pem`, on the Mac and the build box. `.gitignore` keeps out every key and certificate except the two public keys.
 
 ## Taking upstream's changes
