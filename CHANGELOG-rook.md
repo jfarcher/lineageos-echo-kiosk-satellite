@@ -2,7 +2,7 @@
 
 All notable changes to the Echo Spot (1st gen) (`rook`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md) and [Echo Show 8 (1st gen)](CHANGELOG-crown.md) have their own.
 
-## 2026.11.9 - 2026-11-30
+## 2026.11.5 - 2026-11-30
 
 ### Added
 - **Wi-Fi setup on the screen.** With no Wi-Fi network saved, Android's Wi-Fi picker opens a few seconds after boot, so the Spot can join Wi-Fi without adb. Once it connects, the Spot goes to the home screen and Kiosk Satellite installs as before. The picker opens again after two minutes if it is closed without connecting. A Spot with a saved network, including one joined with `echo_service wifi connect`, never sees it.
