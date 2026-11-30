@@ -122,6 +122,9 @@ docker run -d \
     # lineage_crown-userdebug 11 RQ3A.211001.001 2026.10.6 test-keys, instead
     # of eng.<user>.<date>.
     export BUILD_NUMBER='$BISCUIT_RELEASE'
+    # The build number Settings > About shows (patches/common/build/make),
+    # in place of that whole string.
+    export KIOSK_SATELLITE_DISPLAY_ID='Kiosk Satellite Edition $BISCUIT_RELEASE'
     export NINJA_HIGHMEM_NUM_JOBS='$BUILD_HIGHMEM_JOBS'
     export USE_CCACHE=1
     export CCACHE_EXEC=/usr/bin/ccache

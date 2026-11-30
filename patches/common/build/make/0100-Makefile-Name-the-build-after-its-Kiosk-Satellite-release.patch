@@ -1,0 +1,26 @@
+Makefile: Name the build after its Kiosk Satellite release
+
+Settings > About shows ro.build.display.id as the build number. On a
+userdebug build it is the full build description, such as
+lineage_cronos-userdebug 11 RQ3A.211001.001 2026.11.8 test-keys. Let
+scripts/build.sh replace it with KIOSK_SATELLITE_DISPLAY_ID, such as
+Kiosk Satellite Edition 2026.11.8. The build fingerprint and
+ro.build.description keep the variant and keys.
+
+diff --git a/core/Makefile b/core/Makefile
+index 476d8cf..43db8cd 100644
+--- a/core/Makefile
++++ b/core/Makefile
+@@ -392,6 +392,12 @@ else
+   # Non-user builds should show detailed build information
+   BUILD_DISPLAY_ID := $(build_desc)
+ endif
++# Kiosk Satellite Edition: scripts/build.sh names the build after its
++# release, such as Kiosk Satellite Edition 2026.11.8, in place of
++# lineage_cronos-userdebug 11 RQ3A.211001.001 2026.11.8 test-keys.
++ifneq ($(KIOSK_SATELLITE_DISPLAY_ID),)
++  BUILD_DISPLAY_ID := $(KIOSK_SATELLITE_DISPLAY_ID)
++endif
+ 
+ # Accepts a whitespace separated list of product locales such as
+ # (en_US en_AU en_GB...) and returns the first locale in the list with
