@@ -7,6 +7,9 @@ All notable changes to the Echo Spot (1st gen) (`rook`) image are documented her
 ### Added
 - **Wi-Fi setup on the screen.** With no Wi-Fi network saved, Android's Wi-Fi picker opens a few seconds after boot, so the Spot can join Wi-Fi without adb. Once it connects, the Spot goes to the home screen and Kiosk Satellite installs as before. The picker opens again after two minutes if it is closed without connecting. A Spot with a saved network, including one joined with `echo_service wifi connect`, never sees it.
 
+### Fixed
+- **The nightly storage trim runs once a night** ([#69](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/69)). Since the trim was turned on in 2026.11.2, it ran every 10 seconds from 3 AM to 4 AM, about 360 times a night. After a trim, Android schedules the next one 10 seconds later during that hour and counts on the device no longer being idle to end the loop. The image had removed that condition so the trim could run at all. Android now schedules the next trim for 3 AM the following day. The repeated trims freed nothing and wrote nothing, so they did no harm to the storage. From upstream.
+
 ## 2026.11.4 - 2026-11-28
 
 ### Changed
