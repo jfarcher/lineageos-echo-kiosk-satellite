@@ -2,7 +2,7 @@
 
 All notable changes to the Echo Dot (3rd gen) (`donut`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md), [Echo Show 8 (1st gen)](CHANGELOG-crown.md) and [Echo Show 8 (2nd gen)](CHANGELOG-athena.md) have their own.
 
-## Unreleased
+## 2026.12.2 - 2026-12-05
 
 ### Changed
 - **Built from [jfarcher/lineageos-echo-kiosk-satellite](https://github.com/jfarcher/lineageos-echo-kiosk-satellite).** The Dot looks for system updates in this fork's releases and accepts only ones signed with this fork's key, so a Dot on an image from [jxlarrea's repository](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite) moves to this one only by installing it in TWRP.
