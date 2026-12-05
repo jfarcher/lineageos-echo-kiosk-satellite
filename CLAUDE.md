@@ -26,7 +26,7 @@ Add a missing remote with `git remote add <name> https://github.com/<repository>
 
 ## What must stay as the fork has it
 
-- **Update URL.** `RELEASES` in `common/echo-service/src/me/jxl/echo/service/SystemUpdate.java` points at `jfarcher`. Upstream's has `jxlarrea`. A merge must keep `jfarcher`, or the Shows and the Spot built here look for updates in upstream's releases. The Echo Dots' `common/dot/biscuit-service/.../SystemUpdate.java` still points at `jxlarrea`: the fork does not build the Dots.
+- **Update URLs.** `RELEASES` in `common/echo-service/src/me/jxl/echo/service/SystemUpdate.java` (the Shows and the Spot) and in `common/dot/biscuit-service/src/com/amazon/biscuit/service/SystemUpdate.java` (the Echo Dots) point at `jfarcher`, and `tests/test-biscuit-system-update.sh` checks the Dots' one. Upstream's have `jxlarrea`. A merge must keep `jfarcher`, or images built here look for updates in upstream's releases, which the fork's key rejects.
 - **Public keys.** `common/ota/release-key.pem` and `common/dot/ota/release-key.pem` are this fork's public key, fingerprint `3919fb2e4466389d`. Upstream's are jxlarrea's. Keep ours. Check a key with `openssl pkey -pubin -in <file> -outform DER | shasum -a 256 | cut -c1-16`.
 - **Wi-Fi setup on the screen.** `common/echo-service/src/me/jxl/echo/service/WifiSetup.java` is the fork's own, started by one line in `EchoService.java`'s `BootReceiver`, for every Show. Keep that line when a merge touches `BootReceiver`.
 - **The build number.** `patches/common/build/make/0100-*.patch` and `KIOSK_SATELLITE_DISPLAY_ID` in `scripts/build.sh` are the fork's own: Settings shows Kiosk Satellite Edition <release>. `check-image.sh` checks it.
@@ -60,7 +60,7 @@ git merge --no-ff upstream/main
 After the merge:
 
 1. `git log --oneline HEAD..upstream/main` prints nothing.
-2. `git diff --name-only upstream/main HEAD` lists only the fork's own files: the Rook files above, `SystemUpdate.java`, `WifiSetup.java` and `EchoService.java`, the Show changelogs the fork releases, the two public keys and `.gitignore`.
+2. `git diff --name-only upstream/main HEAD` lists only the fork's own files: the Rook files above, both `SystemUpdate.java`s, `tests/test-biscuit-system-update.sh`, `WifiSetup.java` and `EchoService.java`, the Show changelogs the fork releases, the two public keys and `.gitignore`.
 3. Run the tests. `tests/test-stage-tree.sh` needs Linux, the others run on macOS:
 
    ```sh
