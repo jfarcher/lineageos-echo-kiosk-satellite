@@ -231,7 +231,21 @@ Plug a speaker or an amplifier into the Dot's jack and the image plays through i
   adb shell settings put global private_dns_mode opportunistic
   ```
 
-- **adb works over Wi-Fi** on port 5555 without a password, so a Dot without a screen can always be reached. Anyone on your network can control the Dot this way, so keep it on a network you trust.
+- **`.local` names.** A name that ends in `.local`, such as `homeassistant.local`, resolves over mDNS, so Kiosk Satellite can use `http://homeassistant.local:8123` as the Home Assistant address without a DNS record for it ([#79](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/79)). Android 11 has no such lookup of its own, so the image carries the one Android 13 added. Android asks the devices on the local network for the name and waits up to 2 seconds for an answer. If none comes, the lookup goes to your DNS servers as before, so a `.local` name that only your DNS server knows still resolves, 2 seconds later. Android does not ask over a VPN. To turn the mDNS lookup off, run the first command and restart the Dot. The second command turns it back on, also after a restart:
+
+  ```sh
+  adb shell device_config put netd_native mdns_resolution 0
+  adb shell device_config put netd_native mdns_resolution 1
+  ```
+
+- **adb works over Wi-Fi** on port 5555 without a password, so a Dot without a screen can always be reached. Anyone on your network can control the Dot this way, so keep it on a network you trust. Once the Dot is set up, you can turn adb over Wi-Fi off and keep adb on USB. Check that `adb devices` lists the Dot over the USB cable from the unlock first, since USB is then the only way to turn it back on. The first command turns it off and the second turns it back on:
+
+  ```sh
+  adb shell biscuit_service adb wifi off
+  adb shell biscuit_service adb wifi on
+  ```
+
+  The setting stays across restarts and updates. `biscuit_service adb` shows whether adb is on over USB and Wi-Fi.
 
 ### Kiosk Satellite installer
 
@@ -257,6 +271,8 @@ adb shell biscuit_service mute on|off|toggle
 adb shell biscuit_service mute timeout '<seconds>'|off
 adb shell biscuit_service countdown set '<remaining-ms>' '<total-ms>'
 adb shell biscuit_service countdown clear
+adb shell biscuit_service adb
+adb shell biscuit_service adb wifi on|off
 adb shell biscuit_service status
 ```
 

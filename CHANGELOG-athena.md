@@ -2,6 +2,17 @@
 
 All notable changes to the Echo Show 8 (2nd gen) (`athena`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md) and [Echo Show 8 (1st gen)](CHANGELOG-crown.md) have their own.
 
+## 2026.12.3 - 2026-12-07
+
+### Fixed
+- **Phones can play to the Show over Bluetooth** ([#82](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/82)). Phones paired with the Show but had no audio switch for it, and "Connect" did nothing. The image built the Bluetooth stack without the A2DP sink, so the Show offered phones nothing to play to and told them it was a phone. The stack now has the sink and the class of a loudspeaker, as on the other Echo Shows.
+- **Bluetooth no longer stops when a phone opens an audio connection** ([#82](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/82)). The image's default left AVRCP out of the Bluetooth profiles. This Show runs the Bluetooth stack's new AVRCP profile, which is opened with every audio connection, and the Bluetooth process stopped when it was missing. A fresh Show now keeps AVRCP on, and EchoService turns it back on at the first boot of a Show that is already set up.
+
+## 2026.12.2 - 2026-12-06
+
+### Added
+- **`.local` names resolve over mDNS** ([#79](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/79)). Android 11 sent every lookup to the DNS servers, so `homeassistant.local` only resolved with a DNS record for it and Kiosk Satellite could not reach `http://homeassistant.local:8123`. The image now carries the mDNS lookup Android 13 added: Android asks the devices on the local network for a name that ends in `.local` and waits up to 2 seconds for an answer. If none comes, the lookup goes to the DNS servers as before. [Network](docs/echo-show-8-2nd-gen.md#network) has the details and how to turn it off.
+
 ## 2026.12.1 - 2026-12-03
 
 ### Fixed
