@@ -2,7 +2,7 @@
 
 All notable changes to the Echo Spot (1st gen) (`rook`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md) and [Echo Show 8 (1st gen)](CHANGELOG-crown.md) have their own.
 
-## Unreleased
+## 2026.12.3 - 2026-12-20
 
 ### Added
 - **Kiosk Satellite can hear another microphone** ([#98](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/98)). Kiosk Satellite always heard microphone 0. `echo_service mic <number>` now picks which of the Spot's four microphones it hears, and `echo_mic_test` shows each one's level. The audio stays raw, only the order of the channels changes. See the Volume section of [docs/echo-spot.md](docs/echo-spot.md). From upstream.
