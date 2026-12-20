@@ -6,7 +6,7 @@ To move a Spot from R0rt1z2's own image, see [Moving from R0rt1z2's image](#movi
 
 ## What the image does
 
-- **A raw microphone for Kiosk Satellite.** Kiosk Satellite hears microphone 0 as captured, with no processing from Amazon's audio HAL or the image, as on the Echo Shows. Its own echo canceller then sees the speaker's echo at a fixed delay. `adb shell setprop persist.vendor.amznaec.enable 1` and a reboot turn on the image's own echo canceller instead, with the Echo Show 5's settings. See [Volume](#volume) for the levels to start from.
+- **A raw microphone for Kiosk Satellite.** Kiosk Satellite hears microphone 0 (or the one `echo_service mic` picks) as captured, with no processing from Amazon's audio HAL or the image, as on the Echo Shows. Its own echo canceller then sees the speaker's echo at a fixed delay. `adb shell setprop persist.vendor.amznaec.enable 1` and a reboot turn on the image's own echo canceller instead, with the Echo Show 5's settings. See [Volume](#volume) for the levels to start from.
 - **Kiosk Satellite on first boot.** Once the Spot is on Wi-Fi, the latest Kiosk Satellite release is downloaded, installed, given every permission it needs and made the device owner, so its updates install without a confirmation. Kiosk Satellite then makes itself the home launcher and reports the Spot's real Wi-Fi MAC address to Home Assistant.
 - **Wi-Fi setup on the screen.** A Spot with no Wi-Fi network saved opens Android's Wi-Fi picker a few seconds after it boots: tap your network, type the password and the Spot connects, then goes to the home screen while Kiosk Satellite installs. If the picker is closed without connecting, it opens again after two minutes. A Spot that already has a network saved, including one joined with `echo_service wifi connect`, never sees it. There is no other setup wizard and no lock screen. adb works over USB from the first boot, so a computer only has to be allowed on the screen once. Allowed computers do not expire. Android's screen timeout is set to never, so only Kiosk Satellite dims the screen or turns it off.
 - **Set up from adb.** `echo_service` joins Wi-Fi, sets the time and time zone from your computer and changes the Spot's settings without touching the screen. See [Device commands](#device-commands).
@@ -170,6 +170,15 @@ To check that all four microphones work:
    ```
 
 Channels 0 to 3 are the microphones and should read within a few dB of each other. Channels 4 and 5 are the speaker and read very low when nothing plays.
+
+Kiosk Satellite hears microphone 0. If microphone 0 reads well below the others, switch Kiosk Satellite to another one, 1 to 3, with the first command. The second goes back:
+
+```sh
+adb shell echo_service mic 1
+adb shell echo_service mic 0
+```
+
+The audio stays raw, only the microphone changes. The switch applies within a second without a restart and stays across restarts and updates. `echo_service mic` shows which microphone Kiosk Satellite hears. `echo_mic_test` always shows the microphones in their own order.
 
 ### The button
 
@@ -341,6 +350,7 @@ adb shell echo_service screen timeout '<seconds>'|never
 adb shell echo_service screen stay-awake on|off
 adb shell echo_service screen ambient on|off
 adb shell echo_service volume '<stream>' '<level>'
+adb shell echo_service mic [<number>]
 adb shell echo_service hostname '<name>'
 adb shell echo_service ks status|install|update|restart
 adb shell echo_service logs

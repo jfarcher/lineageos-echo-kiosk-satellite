@@ -44,7 +44,7 @@ git log --oneline main..upstream/main
 Look at each commit for whether it reaches the Spot:
 
 - **Reaches the Spot:** `common/` (the shared layer, EchoService, show.mk, common.mk), `patches/common/`, `scripts/`, the manifests and the docs the Spot's guide shares (`unlocking.md`, `twrp.md`, `building.md`).
-- **Needs copying by hand:** a change to `patches/cronos/frameworks/base/0001` or `0002`. Compare with `diff -r patches/cronos/frameworks/base patches/rook/frameworks/base` and carry it into `patches/rook/`. A change upstream makes to every Show's `device.mk` may belong in `device/rook/device.mk` too.
+- **Needs copying by hand:** a change to `patches/cronos/frameworks/base/0001` or `0002`, and a kernel patch upstream adds to every MT8163 device's `patches/<device>/kernel/amazon/mt8163-4.9/`, which the Spot's kernel shares: copy it into `patches/rook/kernel/amazon/mt8163-4.9/` with the next number. A new `ro.echo.*` property in each Show's `device.mk` may need a value in `device/rook/device.mk` and the `rook` case of `scripts/check-image.sh` too. Compare with `diff -r patches/cronos/frameworks/base patches/rook/frameworks/base` and carry it into `patches/rook/`. A change upstream makes to every Show's `device.mk` may belong in `device/rook/device.mk` too.
 - **Does not reach the Spot:** another device's tree, changelog, docs or release.
 
 Merge on a branch, never rebase, since releases are made from `main`'s commits:

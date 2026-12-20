@@ -2,6 +2,22 @@
 
 All notable changes to the Echo Show 8 (1st gen) (`crown`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md) and [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md) have their own.
 
+## 2026.12.4 - 2026-12-17
+
+### Added
+- **Kiosk Satellite can hear another microphone** ([#98](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/98)). Kiosk Satellite always heard microphone 0, so a Show with a weak or broken microphone 0 heard poorly. `echo_service mic 1` switches it to microphone 1. `echo_service mic` shows which one it hears. The Show has microphones 0 to 3. The audio stays raw, only the microphone changes. The switch applies within a second without a restart and stays across restarts and updates.
+
+## 2026.12.3 - 2026-12-06
+
+### Added
+- **`.local` names resolve over mDNS** ([#79](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/79)). Android 11 sent every lookup to the DNS servers, so `homeassistant.local` only resolved with a DNS record for it and Kiosk Satellite could not reach `http://homeassistant.local:8123`. The image now carries the mDNS lookup Android 13 added: Android asks the devices on the local network for a name that ends in `.local` and waits up to 2 seconds for an answer. If none comes, the lookup goes to the DNS servers as before. [Network](docs/echo-show-8.md#network) has the details and how to turn it off.
+
+## 2026.12.2 - 2026-12-05
+
+### Fixed
+- **The Show no longer restarts with a kernel panic in the SPI driver** ([#78](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/78)). The microphones reach Android over SPI at about 290 interrupts a second. When a transfer timed out and its interrupt arrived late, the kernel's SPI driver read a message that was already gone and the Show restarted with the boot reason `kernel_panic`. The owner who reported it saw this every few days. The driver now ignores an interrupt that no transfer waits for and cleans up after a timed out transfer.
+- **The microphones keep working after a failed SPI transfer.** The audio driver stopped reading the microphones at the first failed transfer and only started again when the stream was reopened. It now tries again and loses only that one frame.
+
 ## 2026.12.1 - 2026-12-03
 
 ### Fixed
