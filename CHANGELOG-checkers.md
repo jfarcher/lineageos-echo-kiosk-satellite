@@ -2,6 +2,16 @@
 
 All notable changes to the Echo Show 5 (1st gen) (`checkers`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md) and [Echo Show 8 (1st gen)](CHANGELOG-crown.md) have their own.
 
+## 2026.12.6 - 2026-12-22
+
+### Fixed
+- **The Show starts with a cable in the 3.5 mm jack** ([#102](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/102)). With something plugged into the jack at power on, the Show stayed on the boot logo until it was unplugged and restarted. The kernel's jack driver turned its interrupt on before it was ready to handle one. A plugged in cable raised that interrupt at once and it repeated forever, so the kernel never finished starting. The driver now finishes its setup first.
+
+## 2026.12.5 - 2026-12-20
+
+### Fixed
+- **The camera HAL no longer leaks memory each time the camera opens** ([#101](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/101)). Every time an app opens the camera, `cameraserver` requests a default capture template from MediaTek's camera HAL. The HAL allocates a 2.5 kB metadata block for the reply and never frees it, so `camerahalserver` grew on every camera open, such as each time the screensaver started with motion detection on. The same leak occurred when `cameraserver` queried the camera's static characteristics. The shim `camerahalserver` preloads now marks both metadata blocks as owned by their HIDL buffers so they are freed once the reply is sent.
+
 ## 2026.12.4 - 2026-12-17
 
 ### Added
