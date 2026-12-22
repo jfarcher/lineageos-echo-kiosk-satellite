@@ -2,6 +2,11 @@
 
 All notable changes to the Echo Spot (1st gen) (`rook`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md) and [Echo Show 8 (1st gen)](CHANGELOG-crown.md) have their own.
 
+## 2026.12.5 - 2026-12-22
+
+### Changed
+- **No battery.** The Spot has no battery, but the kernel reported one that was always present, full and Li-ion, so Android and apps such as Kiosk Satellite saw a battery at 100%. The kernel now reports no battery present, and Android treats the Spot as a device without one. It still reads as plugged in to its power adapter.
+
 ## 2026.12.4 - 2026-12-22
 
 ### Fixed
