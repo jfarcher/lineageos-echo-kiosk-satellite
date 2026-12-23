@@ -2,7 +2,7 @@
 
 All notable changes to the Echo Show 5 (2nd gen) (`cronos`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md) and [Echo Show 8 (1st gen)](CHANGELOG-crown.md) have their own.
 
-## 2026.12.5 - 2026-12-22
+## 2026.12.6 - 2026-12-22
 - **Remove Battery From Settings.** Removing the battery settings element seeing as its no longer needed.
 
 ## 2026.12.5 - 2026-12-22
