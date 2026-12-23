@@ -5,7 +5,7 @@ All notable changes to the Echo Spot (1st gen) (`rook`) image are documented her
 ## 2026.12.5 - 2026-12-22
 
 ### Changed
-- **No battery.** The Spot has no battery, but the kernel reported one that was always present, full and Li-ion, so Android and apps such as Kiosk Satellite saw a battery at 100%. The kernel now reports no battery present, and Android treats the Spot as a device without one. It still reads as plugged in to its power adapter.
+- **No battery.** The Spot has no battery, but the kernel reported one that was always present, full and Li-ion, so Android and apps such as Kiosk Satellite saw a battery at 100%. The kernel now reports no battery present, and Android treats the Spot as a device without one. It still reads as plugged in to its power adapter. Settings no longer has a Battery entry, which only said "Problem reading your battery meter".
 
 ## 2026.12.4 - 2026-12-22
 

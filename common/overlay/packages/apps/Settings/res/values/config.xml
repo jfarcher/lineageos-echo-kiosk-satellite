@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- No Battery in Settings. The Echo has no battery and the kernel says
+         so (patches/common/kernel/amazon/mt8163-4.9/0100), which Android 11's
+         Battery page shows as "Unknown" and "Problem reading your battery
+         meter". -->
+    <bool name="config_show_top_level_battery">false</bool>
+</resources>
