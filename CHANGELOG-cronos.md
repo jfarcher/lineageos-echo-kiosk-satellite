@@ -3,9 +3,12 @@
 All notable changes to the Echo Show 5 (2nd gen) (`cronos`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md) and [Echo Show 8 (1st gen)](CHANGELOG-crown.md) have their own.
 
 ## 2026.12.5 - 2026-12-22
+- **Remove Battery From Settings.** Removing the battery settings element seeing as its no longer needed.
+
+## 2026.12.5 - 2026-12-22
 
 ### Changed
-- **No battery.** The Show has no battery, but the kernel reported one that was always present, full and Li-ion, so Android and apps such as Kiosk Satellite saw a battery at 100%. The kernel now reports no battery present, and Android treats the Show as a device without one. It still reads as plugged in to its power adapter.
+- **No battery.** The Show has no battery, but the kernel reported one that was always present, full and Li-ion, so Android and apps such as Kiosk Satellite saw a battery at 100%. The kernel now reports no battery present, and Android treats the Show as a device without one. It still reads as plugged in to its power adapter. Settings no longer has a Battery entry, which only said "Problem reading your battery meter".
 
 ## 2026.12.4 - 2026-12-22
 
