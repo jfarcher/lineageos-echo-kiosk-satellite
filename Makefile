@@ -1,4 +1,4 @@
-DEVICES := crown cronos checkers athena rook biscuit donut
+DEVICES := crown cronos checkers athena rook biscuit donut radar cannoli
 
 .PHONY: sync docker stage test check release $(DEVICES)
 
@@ -25,3 +25,4 @@ test:
 	bash tests/test-biscuit-system-update.sh
 	bash tests/test-echo-system-update.sh
 	bash tests/test-device-layers.sh
+	bash tests/test-pryond.sh
