@@ -4,6 +4,9 @@ All notable changes to the Echo Spot (1st gen) (`rook`) image are documented her
 
 ## Unreleased
 
+### Added
+- **Kiosk Satellite knows the Spot.** Kiosk Satellite took the Spot for an Echo Show, so it added no microphone base gain and the Spot heard about 12 dB quieter than an Echo Show 5. It also named the image LineageOS for the Echo Show and linked to the upstream repository, which has no Spot releases. The image now describes itself to Kiosk Satellite as a [custom ROM](https://kiosksatellite.com/docs/custom-roms/): its name, version and this repository, a screen and no battery, 12 dB of microphone base gain, the Vertical Now Playing layout on a fresh install and the microphone settings Kiosk Satellite pins on the Echo images. System updates still come from this repository, now through Kiosk Satellite's custom ROM update interface, and Kiosk Satellite's **ROM update feed URL** setting points them at your own server. See [How Kiosk Satellite knows the Spot](docs/echo-spot.md#how-kiosk-satellite-knows-the-spot). From Peter Meiser's Spot fork.
+
 ### Changed
 - **Bluetooth reads the controller's LE capabilities more safely** (from [kiosk-satellite#2230](https://github.com/jxlarrea/kiosk-satellite/issues/2230)). The Spot's Bluetooth configuration already asked its Broadcom controller for its BLE vendor capabilities (`BLE_VND_INCLUDED`), which the other Echos only do now. The Bluetooth stack now also copes with a controller that rejects the request or gives a shorter answer, and reports Bluetooth 5 advertising sets when the controller has them. Multi-advertising for iBeacon broadcasting in Kiosk Satellite and offloaded BLE scan filters depend on what the Spot's controller reports. From upstream.
 

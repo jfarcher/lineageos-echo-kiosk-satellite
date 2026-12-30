@@ -11,7 +11,7 @@ The vendor tree's `proprietary/` files are not copied. `scripts/extract-rook-blo
 
 ## Changes made here
 
-- `lineage_rook.mk` inherits the Kiosk Satellite Edition layers (`vendor/kiosk-satellite/config/common.mk`, `show.mk` and `device/kiosk-satellite/rook/device.mk`), and the model is `Echo Spot (KS)`.
+- `lineage_rook.mk` inherits the Kiosk Satellite Edition layers (`vendor/kiosk-satellite/config/common.mk`, `show.mk` and `device/kiosk-satellite/rook/device.mk`), the model is `Echo Spot (KS)` and `ECHO_ROM_MANIFEST := true` comes before them, so the Spot describes itself to Kiosk Satellite with `rom.json` instead of `ro.echo.ota`.
 - `BoardConfig.mk` sets `TARGET_RELEASETOOLS_EXTENSIONS := vendor/kiosk-satellite/releasetools`.
 - This file.
 - Four fixes from [Peter Meiser's fork](https://github.com/meiser79/lineageos-echo-kiosk-satellite), which keeps them as patches against amazon-oss commit `c34c2d7`, one before ours. They are applied here directly, each in a commit of its own:

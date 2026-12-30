@@ -12,6 +12,11 @@ $(call inherit-product, device/amazon/rook/device.mk)
 # Inherit some common LineageOS stuff.
 $(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
 
+# Kiosk Satellite's custom ROM contract in place of ro.echo.ota (show.mk):
+# the Spot describes itself with rom.json (device/kiosk-satellite/rook) and
+# EchoService's RomUpdateService.
+ECHO_ROM_MANIFEST := true
+
 # Inherit the Kiosk Satellite Edition layer.
 $(call inherit-product, vendor/kiosk-satellite/config/common.mk)
 $(call inherit-product, vendor/kiosk-satellite/config/show.mk)
