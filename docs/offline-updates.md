@@ -45,6 +45,8 @@ adb shell echo_service update check
 adb shell echo_service update status
 ```
 
+On the Echo Spot, **ROM update feed URL** in Kiosk Satellite's **Settings > Device > Updates** does the same without adb. It sets `persist.echo.ota.custom_url`, which goes before `persist.echo.ota.releases`, and can have up to 91 characters. Clear it there, or set it to nothing with `adb shell setprop persist.echo.ota.custom_url ""`, to go back.
+
 On the Echo and the Echo Dots:
 
 ```sh

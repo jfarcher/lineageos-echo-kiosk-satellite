@@ -62,3 +62,14 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.echo.ble_scan_balanced_window_ms=30 \
     ro.echo.ble_scan_balanced_interval_ms=120
+
+# Kiosk Satellite's custom ROM manifest (kiosksatellite.com/docs/custom-roms):
+# the image's name, device, version and repository for Settings > About >
+# System, the Spot's hardware (a screen, no battery, the microphone capture
+# and the Echo Show 5's 12 dB base gain, as the amznaec passthrough adds
+# none), the system updates through EchoService's RomUpdateService and the
+# microphone settings Kiosk Satellite pins on the Echo images. lineage_rook.mk
+# sets ECHO_ROM_MANIFEST, so show.mk leaves ro.echo.ota out and Kiosk
+# Satellite reads this instead.
+PRODUCT_COPY_FILES += \
+    device/kiosk-satellite/rook/rom.json:$(TARGET_COPY_OUT_SYSTEM)/etc/kiosk-satellite/rom.json
