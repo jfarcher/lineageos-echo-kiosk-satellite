@@ -100,7 +100,7 @@ The build runs on a separate Linux box in Docker (`make docker`, `make sync`, `C
 To release:
 
 1. Rename `## Unreleased` in `CHANGELOG-rook.md` to `## <release> - <date>`, commit and push.
-2. `CLEAN=1 make rook` on the build box, and wait for it.
+2. `CLEAN=1 make rook` on the build box, and wait for it. It refuses to start while `## Unreleased` is on top. `CLEAN=1` is only needed when something left the image: to fix a build that came out `-dev` from the same commit, pull and run `make rook` without it.
 3. `make release DEVICE=rook`. It refuses a dirty, unpushed or still-building tree, a release tag that exists and a key that does not match the public key. The release is a draft until `gh release edit rook-<release> --draft=false`, or run it with `PUBLISH=1`.
 
 A published release reaches every Spot as a system update, so a release is the owner's call after testing on a Spot. Do not commit to `main`, push or publish a release without being asked.

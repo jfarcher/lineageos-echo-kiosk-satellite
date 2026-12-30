@@ -2,7 +2,7 @@
 
 All notable changes to the Echo Spot (1st gen) (`rook`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md) and [Echo Show 8 (1st gen)](CHANGELOG-crown.md) have their own.
 
-## 2026.12.9 - 2026-12-29
+## 2026.12.9 - 2026-12-30
 
 ### Added
 - **Kiosk Satellite knows the Spot.** Kiosk Satellite took the Spot for an Echo Show, so it added no microphone base gain and the Spot heard about 12 dB quieter than an Echo Show 5. It also named the image LineageOS for the Echo Show and linked to the upstream repository, which has no Spot releases. The image now describes itself to Kiosk Satellite as a [custom ROM](https://kiosksatellite.com/docs/custom-roms/): its name, version and this repository, a screen and no battery, 12 dB of microphone base gain, the Vertical Now Playing layout on a fresh install and the microphone settings Kiosk Satellite pins on the Echo images. System updates still come from this repository, now through Kiosk Satellite's custom ROM update interface, and Kiosk Satellite's **ROM update feed URL** setting points them at your own server. See [How Kiosk Satellite knows the Spot](docs/echo-spot.md#how-kiosk-satellite-knows-the-spot). From Peter Meiser's Spot fork.
