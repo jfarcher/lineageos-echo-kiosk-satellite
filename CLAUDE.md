@@ -19,7 +19,7 @@ Add a missing remote with `git remote add <name> https://github.com/<repository>
 - `sources/device/amazon/rook/`: amazon-oss's device tree with this repository's edits. Its `lineage_rook.mk` inherits the Kiosk Satellite Edition layers directly, where the other Shows do it through a patch.
 - `sources/vendor/amazon/rook/`: the vendor tree's makefiles only. `scripts/extract-rook-blobs.sh` downloads the proprietary files from a pinned commit and checks them against `blobs/rook/proprietary.sha256`.
 - `device/rook/device.mk`: the Spot's Kiosk Satellite settings.
-- `patches/rook/`: patches to other projects. `frameworks/base/0001` and `0002` are copies of `patches/cronos/frameworks/base/`.
+- `patches/rook/`: patches to other projects. `frameworks/base/0001` and `0002` are copies of `patches/cronos/frameworks/base/`. `frameworks/opt/net/wifi/0001` is a copy of `patches/biscuit/frameworks/opt/net/wifi/0002`, which lets `settings put global wifi_country_code` give the Spot's Broadcom driver a country.
 - `manifest/local.xml` and `manifest/lock.xml`: `kernel/amazon/bcmdhd`, the Spot's Wi-Fi driver.
 - `rook` in each device list: `Makefile`, `scripts/build.sh` (`device_name`), `scripts/stage-tree.sh`, `scripts/check-image.sh`, `scripts/sign-release.sh`, `scripts/publish-release.sh` and `tests/test-device-layers.sh`.
 - `CHANGELOG-rook.md`, `docs/echo-spot.md`.
@@ -46,7 +46,7 @@ git log --oneline main..upstream/main
 Look at each commit for whether it reaches the Spot:
 
 - **Reaches the Spot:** `common/` (the shared layer, EchoService, show.mk, common.mk), `patches/common/`, `scripts/`, the manifests and the docs the Spot's guide shares (`unlocking.md`, `twrp.md`, `building.md`).
-- **Needs copying by hand:** a change to `patches/cronos/frameworks/base/0001` or `0002`, and a kernel patch upstream adds to every MT8163 device's `patches/<device>/kernel/amazon/mt8163-4.9/`, which the Spot's kernel shares: copy it into `patches/rook/kernel/amazon/mt8163-4.9/` with the next number. A new `ro.echo.*` property in each Show's `device.mk` may need a value in `device/rook/device.mk` and the `rook` case of `scripts/check-image.sh` too. Compare with `diff -r patches/cronos/frameworks/base patches/rook/frameworks/base` and carry it into `patches/rook/`. A change upstream makes to every Show's `device.mk` may belong in `device/rook/device.mk` too.
+- **Needs copying by hand:** a change to `patches/cronos/frameworks/base/0001` or `0002` or to `patches/biscuit/frameworks/opt/net/wifi/0002`, and a kernel patch upstream adds to every MT8163 device's `patches/<device>/kernel/amazon/mt8163-4.9/`, which the Spot's kernel shares: copy it into `patches/rook/kernel/amazon/mt8163-4.9/` with the next number. A new `ro.echo.*` property in each Show's `device.mk` may need a value in `device/rook/device.mk` and the `rook` case of `scripts/check-image.sh` too. Compare with `diff -r patches/cronos/frameworks/base patches/rook/frameworks/base` and carry it into `patches/rook/`. A change upstream makes to every Show's `device.mk` may belong in `device/rook/device.mk` too.
 - **Does not reach the Spot:** another device's tree, changelog, docs or release.
 
 Merge on a branch, never rebase, since releases are made from `main`'s commits:
