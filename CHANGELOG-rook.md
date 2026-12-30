@@ -2,7 +2,7 @@
 
 All notable changes to the Echo Spot (1st gen) (`rook`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md) and [Echo Show 8 (1st gen)](CHANGELOG-crown.md) have their own.
 
-## Unreleased
+## 2026.12.10 - 2026-12-30
 
 ### Fixed
 - **A Wi-Fi country for the Spot.** Android never gave the Spot's Wi-Fi a country, so its Broadcom driver stayed on its worldwide rules, which leave some 5 GHz channels off: a network on channel 108 did not show up, while one on channel 52 did. `adb shell settings put global wifi_country_code GB`, with your own country, now gives the driver that country's rules, and `settings delete global wifi_country_code` goes back to the worldwide ones. See [Network](docs/echo-spot.md#network). The change to Android is the one upstream made for the Echo Dot (2nd gen).
