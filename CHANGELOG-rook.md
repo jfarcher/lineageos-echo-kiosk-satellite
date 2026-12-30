@@ -2,6 +2,11 @@
 
 All notable changes to the Echo Spot (1st gen) (`rook`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md) and [Echo Show 8 (1st gen)](CHANGELOG-crown.md) have their own.
 
+## Unreleased
+
+### Changed
+- **Bluetooth reads the controller's LE capabilities more safely** (from [kiosk-satellite#2230](https://github.com/jxlarrea/kiosk-satellite/issues/2230)). The Spot's Bluetooth configuration already asked its Broadcom controller for its BLE vendor capabilities (`BLE_VND_INCLUDED`), which the other Echos only do now. The Bluetooth stack now also copes with a controller that rejects the request or gives a shorter answer, and reports Bluetooth 5 advertising sets when the controller has them. Multi-advertising for iBeacon broadcasting in Kiosk Satellite and offloaded BLE scan filters depend on what the Spot's controller reports. From upstream.
+
 ## 2026.12.8 - 2026-12-26
 
 ### Fixed
