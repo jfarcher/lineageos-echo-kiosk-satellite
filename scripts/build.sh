@@ -90,6 +90,17 @@ release_version() {
 
 BISCUIT_RELEASE="${BISCUIT_RELEASE:-$(release_version)}"
 
+# A release build (CLEAN=1) needs the release's own heading on top. Built
+# under "## Unreleased" it would be <previous release>-dev, which
+# publish-release.sh refuses only after the whole build. BISCUIT_RELEASE
+# still sets any release by hand.
+if [[ "$CLEAN" == 1 && "$BISCUIT_RELEASE" == *-dev ]]; then
+  echo "ERROR: CHANGELOG-$DEVICE.md starts with ## Unreleased, so this would build $BISCUIT_RELEASE." >&2
+  echo "       Rename it to ## <release> - <date>, commit and push, then build again." >&2
+  echo "       For a test build, leave out CLEAN=1." >&2
+  exit 1
+fi
+
 DEVICE="$DEVICE" "$REPO_ROOT/scripts/stage-tree.sh"
 
 if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
