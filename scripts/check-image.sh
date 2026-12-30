@@ -18,7 +18,10 @@ case "$DEVICE" in
   *) echo "ERROR: set DEVICE to biscuit, donut, radar, cannoli, crown, cronos, checkers, athena or rook" >&2; exit 2 ;;
 esac
 
-TARGET_FILES="${1:-$(ls "$OUT"/obj/PACKAGING/target_files_intermediates/lineage_"$DEVICE"-target_files-*.zip 2>/dev/null | head -n 1)}"
+# The newest, as for the OTA zip. Its name ends in the build's release, so a
+# build without CLEAN=1 leaves the one before next to it, and by name an
+# older 2026.12.8-dev comes before 2026.12.9.
+TARGET_FILES="${1:-$(ls -t "$OUT"/obj/PACKAGING/target_files_intermediates/lineage_"$DEVICE"-target_files-*.zip 2>/dev/null | head -n 1)}"
 OTA="${2:-$(ls -t "$OUT"/lineage-18.1-*-"$DEVICE".zip 2>/dev/null | head -n 1)}"
 [[ -f "$TARGET_FILES" ]] || { echo "ERROR: no target files zip for $DEVICE" >&2; exit 2; }
 [[ -f "$OTA" ]] || { echo "ERROR: no OTA zip for $DEVICE" >&2; exit 2; }
